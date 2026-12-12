@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumora — Travel Explorer</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            LUMORA<span>✦</span>
+        </div>
+        <div class="nav-links">
+            <a href="#destinations">Explore</a>
+            <a href="#favorites">Favorites</a>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle Navigation">☰</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">YOUR NEXT ADVENTURE</span>
+            <h1>Explore the <span>extraordinary.</span></h1>
+            <p>Discover beautiful destinations, hidden gems, and unforgettable experiences around the world.</p>
+            <a href="#destinations" class="explore-btn">
+                Start Exploring <span>→</span>
+            </a>
+        </div>
+        <div class="hero-orbit">
+            <div class="orbit-circle"></div>
+            <div class="planet">🌍</div>
+            <span class="floating-star star-one">✦</span>
+            <span class="floating-star star-two">✧</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Search & Filter Section -->
+        <section class="search-section" id="destinations">
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="searchInput" placeholder="Search a destination...">
+            </div>
+            <div class="filters">
+                <button class="filter active" data-category="all">All</button>
+                <button class="filter" data-category="beach">🏝 Beach</button>
+                <button class="filter" data-category="nature">🌿 Nature</button>
+                <button class="filter" data-category="city">🏙 City</button>
+                <button class="filter" data-category="adventure">🧗 Adventure</button>
+            </div>
+        </section>
+
+        <!-- Destination Grid Section -->
+        <section class="destination-container">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DISCOVER</span>
+                    <h2>Popular destinations</h2>
+                </div>
+                <span id="resultCount"></span>
+            </div>
+            <div class="destination-grid" id="destinationGrid"></div>
+        </section>
+
+    </main>
+
+    <!-- Details Modal -->
+    <div class="modal" id="destinationModal" role="dialog" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal" aria-label="Close Modal">×</button>
+            <div id="modalImage"></div>
+            <div class="modal-info">
+                <span id="modalCategory"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                <div class="modal-details">
+                    <span id="modalRating"></span>
+                    <span id="modalPrice"></span>
+                </div>
+                <button class="book-btn">Add to My Journey ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert">
+        ✨ Added to your journey!
+    </div>
+
+    <!-- Footer -->
+    <footer id="favorites">
+        <p>Made with ✦ by Lumora</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+
+</body>
+</html>

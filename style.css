@@ -1,0 +1,540 @@
+@import url('https://googleapis.com');
+
+/* ==========================================================================
+   1. General Styles & Reset
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #fffaf5;
+    color: #252333;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Background Shapes & Animations
+   ========================================================================== */
+.background-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: -1;
+    animation: floating 8s ease-in-out infinite alternate;
+}
+
+.shape-one {
+    width: 350px;
+    height: 350px;
+    background: #ffd6c9;
+    top: 5%;
+    left: -100px;
+}
+
+.shape-two {
+    width: 300px;
+    height: 300px;
+    background: #dcd2ff;
+    right: -80px;
+    top: 35%;
+    animation-delay: 2s;
+}
+
+@keyframes floating {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-45px);
+    }
+}
+
+/* ==========================================================================
+   3. Navbar
+   ========================================================================== */
+.navbar {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #ff7f66;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #252333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff6f61;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   4. Hero Section & Planet Orbit
+   ========================================================================== */
+.hero {
+    min-height: 600px;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: heroIn 1s ease;
+}
+
+@keyframes heroIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #ff7665;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 8vw, 95px);
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: #8a70e8;
+    font-style: italic;
+}
+
+.hero p {
+    max-width: 540px;
+    color: #74717e;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.explore-btn {
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 35px;
+    padding: 16px 25px;
+    border-radius: 50px;
+    background: #252333;
+    color: white;
+    text-decoration: none;
+    transition: 0.35s;
+}
+
+.explore-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(37, 35, 51, 0.18);
+}
+
+.explore-btn span {
+    transition: 0.3s;
+}
+
+.explore-btn:hover span {
+    transform: translateX(6px);
+}
+
+.hero-orbit {
+    width: 360px;
+    height: 360px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit-circle {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 2px dashed #cfc3ff;
+    border-radius: 50%;
+    animation: rotate 18s linear infinite;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.planet {
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dff7ef;
+    font-size: 95px;
+    box-shadow: 0 25px 60px rgba(130, 100, 220, 0.15);
+    animation: planetFloat 4s ease-in-out infinite;
+}
+
+@keyframes planetFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.floating-star {
+    position: absolute;
+    font-size: 28px;
+    color: #ff967d;
+    animation: starFloat 3s ease-in-out infinite alternate;
+}
+
+.star-one {
+    top: 30px;
+    right: 30px;
+}
+
+.star-two {
+    bottom: 45px;
+    left: 20px;
+    animation-delay: 1s;
+}
+
+@keyframes starFloat {
+    to {
+        transform: translateY(-15px) rotate(20deg);
+    }
+}
+
+/* ==========================================================================
+   5. Search & Filters
+   ========================================================================== */
+.search-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto 80px;
+}
+
+.search-box {
+    background: white;
+    border: 1px solid #eee8e2;
+    padding: 17px 22px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 15px 40px rgba(50, 40, 80, 0.06);
+}
+
+.search-box span {
+    font-size: 25px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.filter {
+    border: none;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.filter:hover,
+.filter.active {
+    background: #252333;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   6. Destinations Section & Grid
+   ========================================================================== */
+.destination-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    margin-top: 8px;
+}
+
+#resultCount {
+    color: #898491;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* ==========================================================================
+   7. Cards Typography & Themes
+   ========================================================================== */
+.destination-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(40, 30, 70, 0.07);
+    cursor: pointer;
+    transition: 0.4s;
+    animation: cardIn 0.6s ease both;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px) rotate(0.4deg);
+    box-shadow: 0 25px 55px rgba(40, 30, 70, 0.13);
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-image {
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+.destination-card:hover .card-image {
+    transform: scale(1.03);
+}
+
+/* Card Themes */
+.beach { background: #d9f5f3; }
+.nature { background: #e4f4df; }
+.city { background: #eee7ff; }
+.adventure { background: #ffe5d8; }
+
+.favorite {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.favorite:hover {
+    transform: scale(1.15);
+}
+
+.card-info {
+    padding: 22px;
+}
+
+.card-category {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ff7665;
+    font-weight: 700;
+}
+
+.card-info h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    margin: 7px 0;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #77727e;
+    font-size: 14px;
+}
+
+.card-price {
+    color: #252333;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   8. Modal Window
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(37, 35, 51, 0.45);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    animation: modalIn 0.4s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+#modalImage {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+.modal-info {
+    padding: 30px;
+}
+
+.modal-info h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 38px;
+    margin: 8px 0;
+}
+
+.modal-info p {
+    color: #77727e;
+    line-height: 1.7;
+}
+
+.modal-details {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+    font-weight: 600;
+}
+
+.book-btn {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    background: #252333;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+
+
+
