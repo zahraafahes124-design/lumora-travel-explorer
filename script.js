@@ -1,69 +1,113 @@
-/* ==========================================================================
-   1. Data Source (Destinations Array)
-   ========================================================================== */
+
+/* =========================
+   LUMORA - TRAVEL EXPLORER
+   JavaScript
+========================= */
+
+// DESTINATIONS
+
 const destinations = [
-    {
-        name: "Bali",
-        category: "beach",
-        icon: "🏝️",
-        rating: "4.9",
-        price: "$890",
-        description: "A tropical paradise filled with turquoise water, peaceful beaches and unforgettable sunsets."
-    },
-    {
-        name: "Swiss Alps",
-        category: "nature",
-        icon: "🏔️",
-        rating: "4.8",
-        price: "$1,240",
-        description: "Breathtaking mountains, peaceful valleys and some of the most beautiful landscapes in Europe."
-    },
-    {
-        name: "Tokyo",
-        category: "city",
-        icon: "🏙️",
-        rating: "4.9",
-        price: "$1,150",
-        description: "A futuristic city where modern technology meets traditional Japanese culture."
-    },
-    {
-        name: "Santorini",
-        category: "beach",
-        icon: "🌊",
-        rating: "4.8",
-        price: "$980",
-        description: "Discover white architecture, blue domes and magical Mediterranean sunsets."
-    },
-    {
-        name: "Amazon",
-        category: "nature",
-        icon: "🌿",
-        rating: "4.7",
-        price: "$1,430",
-        description: "Explore one of the world's most incredible ecosystems and discover its hidden beauty."
-    },
-    {
-        name: "Patagonia",
-        category: "adventure",
-        icon: "🥾",
-        rating: "4.9",
-        price: "$1,560",
-        description: "A dream destination for adventure lovers with dramatic mountains and endless trails."
-    }
+  {
+    id: 1,
+    name: "Bali",
+    category: "beach",
+    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1000",
+    rating: "4.9",
+    price: "$890",
+    description: "Discover Bali, a tropical paradise featuring turquoise waters, beautiful beaches, lush rice terraces and unforgettable sunsets."
+  },
+  {
+    id: 2,
+    name: "Swiss Alps",
+    category: "nature",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000",
+    rating: "4.9",
+    price: "$1,240",
+    description: "Experience the breathtaking Swiss Alps with spectacular mountain peaks, peaceful valleys and incredible natural landscapes."
+  },
+  {
+    id: 3,
+    name: "Tokyo",
+    category: "city",
+    image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1000",
+    rating: "4.8",
+    price: "$1,150",
+    description: "Explore Tokyo, a fascinating city where futuristic architecture, traditional culture and amazing experiences come together."
+  },
+  {
+    id: 4,
+    name: "Santorini",
+    category: "beach",
+    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1000",
+    rating: "4.9",
+    price: "$980",
+    description: "Enjoy the iconic white buildings, blue domes, Mediterranean coastline and magical sunsets of Santorini."
+  },
+  {
+    id: 5,
+    name: "Amazon Rainforest",
+    category: "nature",
+    image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1000",
+    rating: "4.7",
+    price: "$1,430",
+    description: "Discover a spectacular tropical rainforest filled with incredible landscapes, beautiful rivers and extraordinary biodiversity."
+  },
+  {
+    id: 6,
+    name: "Patagonia",
+    category: "adventure",
+    image: "https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1000",
+    rating: "4.9",
+    price: "$1,560",
+    description: "Explore dramatic mountains, glaciers and spectacular landscapes in one of the world's most remarkable adventure destinations."
+  },
+  {
+    id: 7,
+    name: "Maldives",
+    category: "beach",
+    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1000",
+    rating: "5.0",
+    price: "$1,800",
+    description: "Escape to crystal-clear waters, tropical islands and beautiful white-sand beaches in the Maldives."
+  },
+  {
+    id: 8,
+    name: "Paris",
+    category: "city",
+    image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1000",
+    rating: "4.8",
+    price: "$1,100",
+    description: "Discover romantic streets, iconic landmarks, elegant architecture and the timeless beauty of Paris."
+  },
+  {
+    id: 9,
+    name: "Dolomites",
+    category: "adventure",
+    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1000",
+    rating: "4.9",
+    price: "$1,350",
+    description: "Experience incredible mountain scenery, beautiful hiking landscapes and unforgettable outdoor adventures."
+  }
 ];
 
-/* ==========================================================================
-   2. DOM Elements Selection
-   ========================================================================== */
-// Grid & Search Elements
-const grid = document.getElementById("destinationGrid");
+// ELEMENTS
+
+const destinationGrid = document.getElementById("destinationGrid");
+const favoritesGrid = document.getElementById("favoritesGrid");
+
 const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+
 const filters = document.querySelectorAll(".filter");
+
 const resultCount = document.getElementById("resultCount");
 
-// Modal Elements
+const emptyState = document.getElementById("emptyState");
+const favoritesEmpty = document.getElementById("favoritesEmpty");
+
+const favoriteCount = document.getElementById("favoriteCount");
+
 const modal = document.getElementById("destinationModal");
-const closeModal = document.getElementById("closeModal");
 const modalImage = document.getElementById("modalImage");
 const modalTitle = document.getElementById("modalTitle");
 const modalCategory = document.getElementById("modalCategory");
@@ -71,157 +115,413 @@ const modalDescription = document.getElementById("modalDescription");
 const modalRating = document.getElementById("modalRating");
 const modalPrice = document.getElementById("modalPrice");
 
-// Action Elements
-const bookBtn = document.querySelector(".book-btn");
+const closeModal = document.getElementById("closeModal");
+const addJourneyBtn = document.getElementById("addJourneyBtn");
+
 const toast = document.getElementById("toast");
 
-// App State
-let currentCategory = "all";
+// STATE
 
-/* ==========================================================================
-   3. Core UI Render Function
-   ========================================================================== */
-function renderDestinations(list) {
-    grid.innerHTML = "";
-    resultCount.textContent = `${list.length} destinations`;
+let activeCategory = "all";
+let searchTerm = "";
+let favorites = new Set();
+let selectedDestination = null;
+let toastTimer;
 
-    // Handle Empty State
-    if (list.length === 0) {
-        grid.innerHTML = `
-            <p style="grid-column: 1 / -1; text-align: center; padding: 50px; color: #777;">
-                No destinations found 🌎
-            </p>
-        `;
-        return;
-    }
+// GET FILTERED DESTINATIONS
 
-    // Build Cards
-    list.forEach((destination, index) => {
-        const card = document.createElement("article");
-        card.className = "destination-card";
-        card.style.animationDelay = `${index * 0.08}s`;
+function getFilteredDestinations() {
 
-        card.innerHTML = `
-            <div class="card-image ${destination.category}">
-                <span>${destination.icon}</span>
-                <button class="favorite">♡</button>
-            </div>
-            <div class="card-info">
-                <span class="card-category">${destination.category.toUpperCase()}</span>
-                <h3>${destination.name}</h3>
-                <div class="card-bottom">
-                    <span>⭐ ${destination.rating}</span>
-                    <span class="card-price">${destination.price}</span>
-                </div>
-            </div>
-        `;
+  return destinations.filter(destination => {
 
-        // Card Click Event (Open Details Modal)
-        card.addEventListener("click", (event) => {
-            if (event.target.classList.contains("favorite")) {
-                return; // Prevent modal from opening when clicking favorite icon
-            }
-            openModal(destination);
-        });
+    const matchesCategory =
+      activeCategory === "all" ||
+      destination.category === activeCategory;
 
-        // Favorite Button Toggle & Animation Effect
-        const favorite = card.querySelector(".favorite");
-        favorite.addEventListener("click", () => {
-            favorite.textContent = favorite.textContent === "♡" ? "♥" : "♡";
-            favorite.style.transform = "scale(1.3)";
-            
-            setTimeout(() => {
-                favorite.style.transform = "scale(1)";
-            }, 200);
-        });
+    const matchesSearch =
+      destination.name.toLowerCase().includes(searchTerm) ||
+      destination.category.toLowerCase().includes(searchTerm) ||
+      destination.description.toLowerCase().includes(searchTerm);
 
-        grid.appendChild(card);
-    });
+    return matchesCategory && matchesSearch;
+
+  });
+
 }
 
-/* ==========================================================================
-   4. Filter and Search Logic
-   ========================================================================== */
-function filterDestinations() {
-    const search = searchInput.value.toLowerCase();
+// CREATE DESTINATION CARD
 
-    const filtered = destinations.filter(destination => {
-        const matchesCategory = currentCategory === "all" || destination.category === currentCategory;
-        const matchesSearch = destination.name.toLowerCase().includes(search);
-        return matchesCategory && matchesSearch;
-    });
+function createDestinationCard(destination) {
 
-    renderDestinations(filtered);
+  const isFavorite = favorites.has(destination.id);
+
+  return `
+    <article class="destination-card">
+
+      <div class="card-image">
+
+        <img
+          src="${destination.image}"
+          alt="${destination.name}"
+          loading="lazy"
+        >
+
+        <span class="card-category">
+          ${destination.category}
+        </span>
+
+        <button
+          class="favorite-btn ${isFavorite ? "saved" : ""}"
+          data-favorite="${destination.id}"
+          aria-label="Toggle favorite"
+          aria-pressed="${isFavorite}"
+        >
+          ${isFavorite ? "♥" : "♡"}
+        </button>
+
+      </div>
+
+      <div class="card-info">
+
+        <div class="card-top">
+
+          <h3>${destination.name}</h3>
+
+          <span class="card-rating">
+            ★ ${destination.rating}
+          </span>
+
+        </div>
+
+        <p class="card-description">
+          ${destination.description}
+        </p>
+
+        <div class="card-bottom">
+
+          <span class="card-price">
+            From <strong>${destination.price}</strong>
+          </span>
+
+          <button
+            class="details-btn"
+            data-details="${destination.id}"
+          >
+            Explore More ↗
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+  `;
+
 }
 
-// Category Tabs Click Events
+// RENDER DESTINATIONS
+
+function renderDestinations() {
+
+  const filtered = getFilteredDestinations();
+
+  destinationGrid.innerHTML = filtered
+    .map(createDestinationCard)
+    .join("");
+
+  resultCount.textContent = filtered.length;
+
+  emptyState.style.display =
+    filtered.length === 0 ? "block" : "none";
+
+}
+
+// RENDER FAVORITES
+
+function renderFavorites() {
+
+  const savedDestinations = destinations.filter(
+    destination => favorites.has(destination.id)
+  );
+
+  favoritesGrid.innerHTML = savedDestinations
+    .map(createDestinationCard)
+    .join("");
+
+  favoritesEmpty.style.display =
+    savedDestinations.length === 0 ? "block" : "none";
+
+  favoriteCount.textContent =
+    `${savedDestinations.length} saved`;
+
+}
+
+// RENDER EVERYTHING
+
+function renderAll() {
+
+  renderDestinations();
+  renderFavorites();
+
+}
+
+// SEARCH
+
+searchInput.addEventListener("input", () => {
+
+  searchTerm = searchInput.value.trim().toLowerCase();
+
+  renderDestinations();
+
+});
+
+clearSearch.addEventListener("click", () => {
+
+  searchInput.value = "";
+  searchTerm = "";
+
+  renderDestinations();
+
+});
+
+// FILTERS
+
 filters.forEach(button => {
-    button.addEventListener("click", () => {
-        filters.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
-        
-        currentCategory = button.dataset.category;
-        filterDestinations();
-    });
+
+  button.addEventListener("click", () => {
+
+    filters.forEach(filter =>
+      filter.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    activeCategory = button.dataset.category;
+
+    renderDestinations();
+
+  });
+
 });
 
-// Live Search Input Event
-searchInput.addEventListener("input", filterDestinations);
+// FAVORITES
 
-/* ==========================================================================
-   5. Modal Management
-   ========================================================================== */
-function openModal(destination) {
-    modal.classList.add("show");
-    modalImage.className = destination.category;
-    modalImage.textContent = destination.icon;
-    modalTitle.textContent = destination.name;
-    modalCategory.textContent = destination.category.toUpperCase();
-    modalDescription.textContent = destination.description;
-    modalRating.textContent = `⭐ ${destination.rating}`;
-    modalPrice.textContent = destination.price;
+function toggleFavorite(id) {
+
+  if (favorites.has(id)) {
+
+    favorites.delete(id);
+    showToast("♡ Removed from favorites");
+
+  } else {
+
+    favorites.add(id);
+    showToast("♥ Added to your favorites!");
+
+  }
+
+  renderAll();
+
 }
 
-// Close via Close Button
-closeModal.addEventListener("click", () => {
-    modal.classList.remove("show");
-});
+// EVENT DELEGATION
 
-// Close via Clicking Backdrop Overlay
-modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-        modal.classList.remove("show");
+document.addEventListener("click", event => {
+
+  const favoriteButton = event.target.closest("[data-favorite]");
+
+  if (favoriteButton) {
+
+    const id = Number(favoriteButton.dataset.favorite);
+
+    toggleFavorite(id);
+
+    return;
+
+  }
+
+  const detailsButton = event.target.closest("[data-details]");
+
+  if (detailsButton) {
+
+    const id = Number(detailsButton.dataset.details);
+
+    const destination = destinations.find(
+      item => item.id === id
+    );
+
+    if (destination) {
+      openModal(destination);
     }
+
+  }
+
 });
 
-/* ==========================================================================
-   6. Booking Action & Toast Notification
-   ========================================================================== */
-bookBtn.addEventListener("click", () => {
-    modal.classList.remove("show");
-    toast.classList.add("show");
+// OPEN MODAL
 
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
+function openModal(destination) {
+
+  selectedDestination = destination;
+
+  modalImage.innerHTML = `
+    <img
+      src="${destination.image}"
+      alt="${destination.name}"
+    >
+  `;
+
+  modalTitle.textContent = destination.name;
+
+  modalCategory.textContent =
+    destination.category.toUpperCase();
+
+  modalDescription.textContent =
+    destination.description;
+
+  modalRating.textContent =
+    `★ ${destination.rating} Rating`;
+
+  modalPrice.textContent =
+    `From ${destination.price}`;
+
+  modal.classList.add("show");
+
+  modal.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+// CLOSE MODAL
+
+function hideModal() {
+
+  modal.classList.remove("show");
+
+  modal.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+
+  selectedDestination = null;
+
+}
+
+closeModal.addEventListener("click", hideModal);
+
+modal.addEventListener("click", event => {
+
+  if (event.target === modal) {
+    hideModal();
+  }
+
 });
 
-/* ==========================================================================
-   7. Accessibility & Global Event Listeners
-   ========================================================================== */
-// Close Modal on Escape Key Press
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        modal.classList.remove("show");
-    }
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape" && modal.classList.contains("show")) {
+    hideModal();
+  }
+
 });
 
-/* ==========================================================================
-   8. Application Initialization
-   ========================================================================== */
-renderDestinations(destinations);
+// ADD TO MY JOURNEY
 
+let myJourney = [];
 
+addJourneyBtn.addEventListener("click", () => {
 
+  if (!selectedDestination) return;
 
+  const alreadyAdded = myJourney.some(
+    item => item.id === selectedDestination.id
+  );
 
+  if (alreadyAdded) {
+
+    showToast("This destination is already in your journey!");
+
+  } else {
+
+    myJourney.push(selectedDestination);
+
+    showToast(
+      `✈ ${selectedDestination.name} added to your journey!`
+    );
+
+  }
+
+  hideModal();
+
+});
+
+// TOAST NOTIFICATION
+
+function showToast(message) {
+
+  toast.textContent = message;
+
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+
+    toast.classList.remove("show");
+
+  }, 2800);
+
+}
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+  navLinks.classList.toggle("open");
+
+  menuBtn.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+
+  });
+
+});
+
+// NEWSLETTER DEMO
+
+const newsletterForm =
+  document.getElementById("newsletterForm");
+
+const newsletterMessage =
+  document.getElementById("newsletterMessage");
+
+newsletterForm.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const email =
+    document.getElementById("emailInput").value.trim();
+
+  if (!email) return;
+
+  newsletterMessage.textContent =
+    "Thank you! Welcome to the LUMORA travel community ✦";
+
+  newsletterForm.reset();
+
+});
+
+// INITIALIZE
+
+renderAll();
