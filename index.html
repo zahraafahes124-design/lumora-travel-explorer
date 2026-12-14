@@ -1,110 +1,311 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumora — Travel Explorer</title>
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LUMORA | Travel Explorer</title>
+
+  <meta name="description" content="Discover extraordinary destinations around the world with LUMORA Travel Explorer.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- Background Elements -->
-    <div class="background-shape shape-one"></div>
-    <div class="background-shape shape-two"></div>
+  <!-- Announcement -->
+  <div class="announcement">
+    ✦ YOUR NEXT ADVENTURE STARTS HERE — EXPLORE THE WORLD ✦
+  </div>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="logo">
-            LUMORA<span>✦</span>
-        </div>
-        <div class="nav-links">
-            <a href="#destinations">Explore</a>
-            <a href="#favorites">Favorites</a>
-        </div>
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle Navigation">☰</button>
-    </nav>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#home" class="logo">LUMORA<span>✦</span></a>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-content">
-            <span class="eyebrow">YOUR NEXT ADVENTURE</span>
-            <h1>Explore the <span>extraordinary.</span></h1>
-            <p>Discover beautiful destinations, hidden gems, and unforgettable experiences around the world.</p>
-            <a href="#destinations" class="explore-btn">
-                Start Exploring <span>→</span>
-            </a>
-        </div>
-        <div class="hero-orbit">
-            <div class="orbit-circle"></div>
-            <div class="planet">🌍</div>
-            <span class="floating-star star-one">✦</span>
-            <span class="floating-star star-two">✧</span>
-        </div>
-    </header>
-
-    <!-- Main Content Area -->
-    <main>
-        
-        <!-- Search & Filter Section -->
-        <section class="search-section" id="destinations">
-            <div class="search-box">
-                <span>⌕</span>
-                <input type="text" id="searchInput" placeholder="Search a destination...">
-            </div>
-            <div class="filters">
-                <button class="filter active" data-category="all">All</button>
-                <button class="filter" data-category="beach">🏝 Beach</button>
-                <button class="filter" data-category="nature">🌿 Nature</button>
-                <button class="filter" data-category="city">🏙 City</button>
-                <button class="filter" data-category="adventure">🧗 Adventure</button>
-            </div>
-        </section>
-
-        <!-- Destination Grid Section -->
-        <section class="destination-container">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">DISCOVER</span>
-                    <h2>Popular destinations</h2>
-                </div>
-                <span id="resultCount"></span>
-            </div>
-            <div class="destination-grid" id="destinationGrid"></div>
-        </section>
-
-    </main>
-
-    <!-- Details Modal -->
-    <div class="modal" id="destinationModal" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <button class="close-btn" id="closeModal" aria-label="Close Modal">×</button>
-            <div id="modalImage"></div>
-            <div class="modal-info">
-                <span id="modalCategory"></span>
-                <h2 id="modalTitle"></h2>
-                <p id="modalDescription"></p>
-                <div class="modal-details">
-                    <span id="modalRating"></span>
-                    <span id="modalPrice"></span>
-                </div>
-                <button class="book-btn">Add to My Journey ✨</button>
-            </div>
-        </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#destinations">Explore</a>
+      <a href="#favorites">Favorites</a>
+      <a href="#about">About</a>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast" role="alert">
-        ✨ Added to your journey!
+    <div class="nav-actions">
+      <a href="#destinations" class="nav-button">Discover Now ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+        <span class="eyebrow">✦ YOUR NEXT ADVENTURE</span>
+
+        <h1>
+          Explore the
+          <span>extraordinary.</span>
+        </h1>
+
+        <p>
+          Discover breathtaking destinations, hidden gems,
+          and unforgettable experiences around the world.
+          Your journey begins with a single click.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#destinations" class="primary-btn">
+            Start Exploring <span>↗</span>
+          </a>
+
+          <a href="#about" class="secondary-btn">
+            Discover Our Story
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>120+</strong>
+            <span>Destinations</span>
+          </div>
+
+          <div>
+            <strong>45K+</strong>
+            <span>Travelers</span>
+          </div>
+
+          <div>
+            <strong>4.9/5</strong>
+            <span>Experience</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200"
+            alt="Beautiful mountain lake landscape"
+          >
+
+          <div class="image-overlay"></div>
+
+          <div class="hero-image-caption">
+            <span>✦ FEATURED DESTINATION</span>
+            <h3>Discover Paradise</h3>
+            <p>Find your next beautiful escape.</p>
+          </div>
+        </div>
+
+        <div class="floating-card">
+          <span class="floating-icon">✈</span>
+          <div>
+            <strong>Explore more</strong>
+            <small>Adventure awaits you</small>
+          </div>
+        </div>
+
+        <span class="decor decor-one">✦</span>
+        <span class="decor decor-two">✧</span>
+
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+      <div class="marquee-track">
+        EXPLORE THE WORLD ✦ DISCOVER BEAUTY ✦ CREATE MEMORIES ✦
+        EXPLORE THE WORLD ✦ DISCOVER BEAUTY ✦ CREATE MEMORIES ✦
+      </div>
     </div>
 
-    <!-- Footer -->
-    <footer id="favorites">
-        <p>Made with ✦ by Lumora</p>
-    </footer>
+    <!-- Destinations -->
+    <section class="destinations-section" id="destinations">
 
-    <!-- Scripts -->
-    <script src="script.js"></script>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">✦ THE WORLD IS WAITING</span>
+          <h2>Find your next <em>escape.</em></h2>
+          <p>Beautiful places. Incredible experiences. Endless possibilities.</p>
+        </div>
+
+        <div class="destination-counter">
+          <strong id="resultCount">0</strong>
+          <span>Destinations</span>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-section">
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search destinations..."
+            autocomplete="off"
+          >
+          <button id="clearSearch" aria-label="Clear search">×</button>
+        </div>
+
+        <div class="filters">
+          <button class="filter active" data-category="all">All Places</button>
+          <button class="filter" data-category="beach">🏝 Beach</button>
+          <button class="filter" data-category="nature">🌿 Nature</button>
+          <button class="filter" data-category="city">🏙 City</button>
+          <button class="filter" data-category="adventure">⛰ Adventure</button>
+        </div>
+
+      </div>
+
+      <!-- Destination Grid -->
+      <div class="destination-grid" id="destinationGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        <span>🌍</span>
+        <h3>No destinations found</h3>
+        <p>Try another search or category.</p>
+      </div>
+
+    </section>
+
+    <!-- Favorites -->
+    <section class="favorites-section" id="favorites">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">✦ YOUR PERSONAL COLLECTION</span>
+          <h2>Places you <em>love.</em></h2>
+          <p>Keep your favorite destinations close to your heart.</p>
+        </div>
+
+        <span class="favorite-count" id="favoriteCount">0 saved</span>
+      </div>
+
+      <div class="destination-grid" id="favoritesGrid"></div>
+
+      <div class="favorites-empty" id="favoritesEmpty">
+        <span>♡</span>
+        <p>Your favorite destinations will appear here.</p>
+      </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200"
+          alt="Beautiful travel landscape"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow">✦ THE LUMORA EXPERIENCE</span>
+
+        <h2>Travel more.<br><em>Live beautifully.</em></h2>
+
+        <p>
+          At LUMORA, we believe that every journey has a story.
+          Discover remarkable places, explore new cultures,
+          and find inspiration in every corner of the world.
+        </p>
+
+        <a href="#destinations" class="primary-btn">
+          Explore Destinations ↗
+        </a>
+      </div>
+
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+
+      <span class="eyebrow">✦ THE WORLD IN YOUR INBOX</span>
+
+      <h2>Stay inspired.<br><em>Keep exploring.</em></h2>
+
+      <p>
+        Get travel inspiration, destination ideas,
+        and beautiful discoveries.
+      </p>
+
+      <form id="newsletterForm">
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="Enter your email address"
+          required
+        >
+
+        <button type="submit">Subscribe ↗</button>
+      </form>
+
+      <p id="newsletterMessage"></p>
+
+    </section>
+
+  </main>
+
+  <!-- Destination Modal -->
+  <div class="modal" id="destinationModal" aria-hidden="true">
+
+    <div class="modal-content">
+
+      <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+
+      <div id="modalImage" class="modal-image"></div>
+
+      <div class="modal-info">
+
+        <span id="modalCategory" class="modal-category"></span>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <div class="modal-details">
+          <span id="modalRating"></span>
+          <span id="modalPrice"></span>
+        </div>
+
+        <button class="book-btn" id="addJourneyBtn">
+          Add to My Journey ✨
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    ✨ Added to your journey!
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <a href="#home" class="logo">LUMORA<span>✦</span></a>
+
+    <p>Discover the world. Collect beautiful moments.</p>
+
+    <span>© 2026 LUMORA Travel Explorer</span>
+
+  </footer>
+
+  <script src="script.js"></script>
 
 </body>
 </html>
